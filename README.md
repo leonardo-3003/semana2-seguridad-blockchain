@@ -4,6 +4,10 @@ Autor: Iván Reyes. Evaluación: rúbrica institucional sobre 40 puntos.
 
 ## Entrega
 
+Integrantes: Leonardo Andres Carrio Campoverde (leonardo-3003), Jose Luis Chanahuano Azogue (JoseLuisCh), Denis Fernando Llamuca Melena (Monkyfernando15).
+
+Material original del laboratorio: Iván Reyes.
+
 Las siete tareas están completadas. Resultado verificado con Node.js 24.22.3: diagnóstico correcto, **40/40 comprobaciones del caso** y **48/48 pruebas automáticas**.
 
 | Producto | Ubicación |

@@ -1,6 +1,6 @@
 # Informe de la práctica de la semana 2: CacaoAndes
 
-Autor o integrantes: leonardo-3003
+Autor o integrantes: Leonardo Andres Carrio Campoverde (leonardo-3003), Jose Luis Chanahuano Azogue (JoseLuisCh), Denis Fernando Llamuca Melena (Monkyfernando15)
 Fecha: 14 de diciembre de 2026
 Versión de Node.js: 24.22.3 (Hardhat 3.0.9, ethers 6.15.0, solc 0.8.30, OpenZeppelin 5.4.0)
 Identificador de entrega o commit: ver `git log` (commit «Completar las siete tareas, evidencias e informe»)
