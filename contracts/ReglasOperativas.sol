@@ -12,6 +12,8 @@ library ReglasOperativas {
         internal pure
     {
         // TAREA 4: validar antes de modificar cualquier estado.
-        revert Pendiente("TAREA 4 validarOperacion");
+        if (referencia == bytes32(0)) revert ReferenciaVacia();
+        if (cantidad == 0) revert CantidadCero();
+        if (cantidad > limite) revert LimiteUnitarioExcedido();
     }
 }

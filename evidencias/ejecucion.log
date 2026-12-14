@@ -1,0 +1,44 @@
+[OK] R01 indicadores de riesgo elevado
+[OK] R02 escenario con controles aplicados
+[OK] R03 el indicador PoW no se aplica a otro modelo
+[OK] R04 mitad exacta no se etiqueta como mayoría PoW
+[OK] P01 consulta autorizada
+[OK] P02 credencial incorrecta
+[OK] P03 origen fuera de política
+[OK] P04 métodos administrativos y de escritura bloqueados
+[OK] H01 pasarela consulta el chainId de la EVM local
+[OK] H02 pasarela rechaza credencial incorrecta
+[OK] H03 límite de solicitudes de la sesión
+[OK] H04 eth_call consulta el acumulado sin escribir
+[OK] D01 entrada externa cumple la política
+[OK] D02 ausencia de prueba admitida
+[OK] D03 dominio de origen incorrecto
+[OK] D04 repetición de nonce
+[OK] D05 información vencida
+[OK] D06 fuentes repetidas o no admitidas
+[OK] C01 transacción cambia storage y emite evento con gas
+[OK] C02 consulta view no genera bloque ni modifica storage
+[OK] C03 cuenta sin rol no registra
+[OK] C04 cantidad cero rechazada
+[OK] C05 referencia vacía rechazada
+[OK] C06 operación superior al límite rechazada
+[OK] C07 frontera exacta por operación aceptada
+[OK] C08 referencia repetida rechazada
+[OK] C09 exceso diario y reversión de referencias
+[OK] C10 frontera diaria exacta y siguiente unidad
+[OK] C11 pausa detiene al operador
+[OK] C12 operador no puede pausar
+[OK] C13 inicialización única y bloqueo de la implementación
+[OK] U01 almacenamiento conserva el prefijo y añade límite global
+[OK] U02 actualización exige rol y pausa previa
+[OK] U03 actualización conserva dirección código del proxy estado y roles
+[OK] U04 configuración global no puede quedar bajo el acumulado
+[OK] U05 V2 sin configurar rechaza operaciones
+[OK] U06 exceso global rechazado después del cambio de día
+[OK] U07 operación legítima de V2 aceptada
+[OK] U08 frontera global exacta y siguiente unidad
+[OK] U09 V2 conserva controles unitarios diarios y de pausa
+
+Comprobaciones correctas: 40/40
+Demostración final: versión V2; total 2000.
+exit=0

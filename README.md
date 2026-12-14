@@ -2,6 +2,29 @@
 
 Autor: Iván Reyes. Evaluación: rúbrica institucional sobre 40 puntos.
 
+## Entrega
+
+Las siete tareas están completadas. Resultado verificado con Node.js 24.22.3: diagnóstico correcto, **40/40 comprobaciones del caso** y **48/48 pruebas automáticas**.
+
+| Producto | Ubicación |
+|---|---|
+| Informe (decisiones, evidencias, matriz de requisitos, procedimiento de cambio, recomendación) | [docs/INFORME.md](docs/INFORME.md) |
+| Registro de modificaciones | [CHANGELOG.md](CHANGELOG.md) y `git log` |
+| Evidencias de una misma ejecución | [evidencias/](evidencias/): `resultados.json`, `almacenamiento.json`, `demostracion.json`, `recibos.json` y los registros de consola `diagnostico.log`, `ejecucion.log`, `pruebas.log` |
+| Código modificado | `src/actividad.mjs`, `contracts/ReglasOperativas.sol`, `contracts/RegistroV1.sol`, `contracts/RegistroV2.sol` |
+
+Para reproducir la práctica completa:
+
+```sh
+npm ci --ignore-scripts
+node scripts/diagnostico.mjs       # entorno, compilación y prefijo del almacenamiento
+node scripts/compilar.mjs          # compilación con solc 0.8.30
+node scripts/ejecutar.mjs          # 40 comprobaciones; genera salidas/*.json
+node --test test/*.test.mjs        # 48 pruebas automáticas
+```
+
+`salidas/` se regenera en cada ejecución y no se versiona; `evidencias/` conserva la copia entregada. Las direcciones y hashes cambian entre ejecuciones porque la cadena vive en memoria. Las evidencias no contienen claves privadas: las cuentas son temporales de la EVM local (chainId 31337).
+
 ## Propósito
 
 CacaoAndes necesita proteger su interfaz de consulta y un registro de autorizaciones de despacho. Aplicará los mismos mecanismos trabajados en MediRuta: análisis de riesgos de red, autorización RPC, control de dependencias, ejecución EVM, roles, pausa, límites y actualización con conservación del estado. El enunciado completo se encuentra en su plataforma CANVAS.

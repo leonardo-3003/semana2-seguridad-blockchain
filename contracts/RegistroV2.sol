@@ -19,6 +19,7 @@ contract RegistroV2 is RegistroV1 {
 
     function _comprobarLimiteExtra(uint256 cantidad) internal view override {
         // TAREA 7: fallar de forma segura antes de configurar V2.
-        revert Pendiente("TAREA 7 comprobarLimiteExtra");
+        if (limiteGlobal == 0) revert ConfiguracionV2Pendiente();
+        if (totalProcesado + cantidad > limiteGlobal) revert LimiteGlobalExcedido();
     }
 }
