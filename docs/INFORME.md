@@ -3,7 +3,7 @@
 Autor o integrantes: Leonardo Andres Carrio Campoverde (leonardo-3003), Jose Luis Chanahuano Azogue (JoseLuisCh), Denis Fernando Llamuca Melena (Monkyfernando15)
 Fecha: 14 de diciembre de 2026
 Versión de Node.js: 24.22.3 (Hardhat 3.0.9, ethers 6.15.0, solc 0.8.30, OpenZeppelin 5.4.0)
-Identificador de entrega o commit: ver `git log` (commit «Completar las siete tareas, evidencias e informe»)
+Identificador de entrega o commit: ver `git log` del repositorio `leonardo-3003/semana2-seguridad-blockchain` (implementación en el commit «Completar las siete tareas, evidencias e informe»; correcciones posteriores registradas en `CHANGELOG.md`)
 
 Resultado verificado: diagnóstico correcto, **40/40 comprobaciones del caso** y **48/48 pruebas automáticas** (`evidencias/ejecucion.log`, `evidencias/pruebas.log`).
 
@@ -127,13 +127,29 @@ Todos los archivos de `evidencias/` provienen de la misma ejecución de `node sc
 
 4. **`pruebaValida` y nombres de fuentes.** Falta la verificación criptográfica de origen (firma de un comité de oráculos, prueba de Merkle o de cliente ligero contra una cabecera finalizada), la persistencia atómica del nonce y la vinculación con la ejecución. En una arquitectura real, un relé o servicio de oráculo produciría la prueba; un contrato verificador (o el propio registro) la comprobaría y guardaría `ultimoNonce[redOrigen]` en storage, actualizándolo en la *misma transacción* que la operación autorizada, de modo que la repetición revierta en la cadena y no dependa del proceso Node. Dos fuentes con nombres distintos pueden ser el mismo proveedor; la independencia debe acreditarse con claves distintas y responsables conocidos. Aun así, el contrato limita el daño de una dependencia comprometida: incluso un dato aceptado no puede superar 800 por operación, 1 400 por día ni 2 000 en total.
 
-5. **`view` frente a transacción revertida.** Una consulta `view` se ejecuta con `eth_call` en el nodo consultado: no se firma, no entra en un bloque y no paga gas (C02, H04). Una transacción enviada se incluye en un bloque aunque revierta: el minero ejecutó el código hasta el `revert`, por lo que se cobra el gas consumido (40 422 en el bloque 6), pero la EVM descarta sus escrituras y sus logs. Por eso C09 comprueba además que la referencia rechazada siga en `false`.
+5. **`view` frente a transacción revertida.** Una consulta `view` se ejecuta con `eth_call` en el nodo consultado: no se firma, no entra en un bloque y no paga gas (C02, H04). Una transacción enviada se incluye en un bloque aunque revierta: el productor del bloque ejecutó el código hasta el `revert`, por lo que se cobra el gas consumido (40 422 en el bloque 6), pero la EVM descarta sus escrituras y sus logs. Por eso C09 comprueba además que la referencia rechazada siga en `false`.
 
 6. **Qué conservar además de la dirección.** Conservar la dirección del proxy solo garantiza que los integradores sigan apuntando al mismo lugar. Hay que conservar también el *significado* de cada slot (prefijo 0–4 con mismo tipo y offset), los valores (1 300, 800, 1 400), los mapeos de días y referencias (`BASE-1` sigue en `true`), los roles (operador y actualizador siguen asignados), el estado de pausa y el bytecode del proxy (U03 compara `eth_getCode`). Lo que sí debe cambiar es el slot ERC‑1967 de implementación.
 
 7. **Poder del administrador.** `DEFAULT_ADMIN_ROLE` puede conceder o revocar cualquier rol, incluido el suyo, y configurar V2. Una sola clave comprometida podría otorgarse ACTUALIZADOR, pedir la pausa a SEGURIDAD o retirarle el rol, y desplegar una implementación arbitraria. Una multifirma (por ejemplo, 3 de 4 organizaciones) convierte la decisión en plural; un timelock (por ejemplo, 48 h) hace visible el cambio programado y da tiempo a que seguridad pause o a que los participantes salgan. Cuatro cuentas de desarrollo en una misma máquina no equivalen a un gobierno institucional independiente.
 
 8. **48 pruebas no son una auditoría.** Las pruebas comprueban los casos previstos con datos preparados en una EVM de un solo proceso. No cubren análisis estático o fuzzing, invariantes bajo secuencias arbitrarias, el almacenamiento interno de OpenZeppelin, la infraestructura real (nodos, TLS, custodia de claves), los procesos de gobierno ni ataques económicos. Demuestran que las reglas implementadas funcionan, no que no falten reglas.
+
+---
+
+## Relación con el caso Nomad
+
+En agosto de 2022, el puente Nomad perdió más de USD 186 millones sin que fallaran el consenso ni la criptografía. Una actualización del contrato `Replica` preaprobó la raíz nula, y como un mensaje sin prueba tenía esa misma raíz por defecto, se aceptaron retiros no demostrados. Más de 300 direcciones copiaron la transacción. El piloto aplica, a escala de laboratorio, los controles que faltaron:
+
+| Falla en Nomad | Control en CacaoAndes | Evidencia |
+|---|---|---|
+| Un valor por defecto se trató como autorizado | Fallo cerrado: V2 sin configurar rechaza (`ConfiguracionV2Pendiente`); `pruebaValida` debe ser `true` exacto | U05, D02 |
+| La actualización cambió la validación sin pausa ni verificación posterior | Actualizar exige rol ACTUALIZADOR y pausa previa; el estado se compara antes y después | U02, U03 |
+| Sin límites, un defecto vació el puente | Límites unitario (800), diario (1.400) y global (2.000) dentro del contrato | C06, C09, U08 |
+| Mensajes repetibles por terceros | Referencias únicas y nonce estrictamente creciente | C08, D04 |
+| El monitoreo solo vigilaba la clave del actualizador | Pausa a cargo de un rol de seguridad separado; falta un monitor automático de comportamiento (ver mejoras) | C11, C12 |
+
+Lección: un error de lógica no debe poder convertirse en una pérdida ilimitada. Los límites acotan el daño aunque una validación falle, y la pausa permite contener el incidente mientras se investiga.
 
 ---
 
