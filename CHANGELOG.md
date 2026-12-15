@@ -47,11 +47,12 @@ No se modificaron firmas, variables, orden del almacenamiento, modificadores, he
 
 Diagnóstico correcto; grupos red 4/4, rpc 8/8, dependencias 6/6, contrato 13/13 y actualizacion 9/9; **40/40** comprobaciones del caso y **48/48** pruebas automáticas.
 
-## 2026-12-15: revisión final
+## 2026-12-14: revisión final
 
 - `evidencias/*.log`: se añade al inicio la línea del comando ejecutado. Los resultados no cambian.
 - `evidencias/SHA256SUMS.txt`: hashes de las cuatro evidencias JSON, para verificar que no se modificaron.
 - `docs/INFORME.md`: identificador de entrega, terminología ("productor del bloque" en lugar de "minero") y nueva sección "Relación con el caso Nomad".
 - `README.md`: instrucciones para verificar la integridad de las evidencias.
 - `.gitattributes`: evita la conversión de fin de línea en `evidencias/`, que hacía fallar la verificación de hashes en Windows.
+- `docs/INFORME.md` y `docs/REFERENCIAS.md`: fuentes del caso Nomad, corrección de la fila sobre transacciones copiadas y sustitución de una cifra de direcciones sin fuente.
 

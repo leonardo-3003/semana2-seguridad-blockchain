@@ -170,17 +170,19 @@ Las vulnerabilidades de severidad alta deberán ser evaluadas y tratadas antes d
 
 ## Relación con el caso Nomad
 
-En agosto de 2022, el puente Nomad perdió más de USD 186 millones sin que fallaran el consenso ni la criptografía. Una actualización del contrato `Replica` preaprobó la raíz nula, y como un mensaje sin prueba tenía esa misma raíz por defecto, se aceptaron retiros no demostrados. Más de 300 direcciones copiaron la transacción. El piloto aplica, a escala de laboratorio, los controles que faltaron:
+En agosto de 2022, el puente Nomad perdió más de USD 186 millones (Coinbase, 2022) sin que fallaran el consenso ni la criptografía. Una actualización del contrato `Replica` preaprobó la raíz nula, y como un mensaje sin prueba tenía esa misma raíz por defecto, se aceptaron retiros no demostrados. Cientos de billeteras participaron copiando transacciones anteriores y cambiando la dirección de destino (Halborn, 2022). El piloto aplica, a escala de laboratorio, los controles que faltaron:
 
 | Falla en Nomad | Control en CacaoAndes | Evidencia |
 |---|---|---|
 | Un valor por defecto se trató como autorizado | Fallo cerrado: V2 sin configurar rechaza (`ConfiguracionV2Pendiente`); `pruebaValida` debe ser `true` exacto | U05, D02 |
 | La actualización cambió la validación sin pausa ni verificación posterior | Actualizar exige rol ACTUALIZADOR y pausa previa; el estado se compara antes y después | U02, U03 |
 | Sin límites, un defecto vació el puente | Límites unitario (800), diario (1.400) y global (2.000) dentro del contrato | C06, C09, U08 |
-| Mensajes repetibles por terceros | Referencias únicas y nonce estrictamente creciente | C08, D04 |
-| El monitoreo solo vigilaba la clave del actualizador | Pausa a cargo de un rol de seguridad separado; falta un monitor automático de comportamiento (ver mejoras) | C11, C12 |
+| Cualquier cuenta podía copiar la transacción y cambiar la dirección de destino | Solo el rol OPERADOR registra: la misma llamada desde otra cuenta se rechaza. Las referencias únicas y el nonce evitan repeticiones exactas, pero por sí solos no habrían detenido estas copias modificadas | C03 (C08 y D04 para repeticiones exactas) |
+| El monitoreo vigilaba el compromiso de la clave del actualizador (*Updater*), no los errores del contrato (Nomad, 2022) | Pausa a cargo de un rol de seguridad separado; falta un monitor automático de comportamiento (ver mejoras) | C11, C12 |
 
 Lección: un error de lógica no debe poder convertirse en una pérdida ilimitada. Los límites acotan el daño aunque una validación falle, y la pausa permite contener el incidente mientras se investiga.
+
+Las fuentes completas están en `docs/REFERENCIAS.md`.
 
 ---
 

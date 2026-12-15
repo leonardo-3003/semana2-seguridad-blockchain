@@ -8,5 +8,8 @@
 - OpenZeppelin. (2026). Proxy. Contracts 5.x. https://docs.openzeppelin.com/contracts/5.x/api/proxy
 - OpenZeppelin. (2026). Writing upgradeable contracts. https://docs.openzeppelin.com/upgrades-plugins/writing-upgradeable
 - Ethers. (2026). Documentation. https://docs.ethers.org/v6/
+- Nomad. (2022). Nomad Bridge Hack: Root Cause Analysis. https://medium.com/nomad-xyz-blog/nomad-bridge-hack-root-cause-analysis-875ad2e5aacd
+- Coinbase. (2022). Nomad Bridge incident analysis. https://www.coinbase.com/blog/nomad-bridge-incident-analysis
+- Halborn. (2022). The Nomad Bridge Hack: A Deeper Dive. https://halborn.com/the-nomad-bridge-hack-a-deeper-dive
 
 Las versiones ejecutables se fijan en package.json y package-lock.json. Las páginas generales pueden documentar versiones posteriores. La reproducción del material se realiza con los paquetes fijados, Solidity 0.8.30 y objetivo EVM Shanghai.
