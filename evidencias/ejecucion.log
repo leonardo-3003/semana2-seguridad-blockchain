@@ -1,3 +1,5 @@
+Comando asociado: node scripts/ejecutar.mjs
+
 [OK] R01 indicadores de riesgo elevado
 [OK] R02 escenario con controles aplicados
 [OK] R03 el indicador PoW no se aplica a otro modelo

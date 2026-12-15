@@ -1,3 +1,5 @@
+Comando asociado: node scripts/diagnostico.mjs
+
 Entorno correcto: Node.js 24.22.3; caso CacaoAndes.
 Compilación: 0.8.30+commit.73712a01.Emscripten.clang; objetivo EVM shanghai.
 Prefijo del almacenamiento compatible: true.
