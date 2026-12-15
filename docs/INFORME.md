@@ -136,6 +136,30 @@ Todos los archivos de `evidencias/` provienen de la misma ejecución de `node sc
 8. **48 pruebas no son una auditoría.** Las pruebas comprueban los casos previstos con datos preparados en una EVM de un solo proceso. No cubren análisis estático o fuzzing, invariantes bajo secuencias arbitrarias, el almacenamiento interno de OpenZeppelin, la infraestructura real (nodos, TLS, custodia de claves), los procesos de gobierno ni ataques económicos. Demuestran que las reglas implementadas funcionan, no que no falten reglas.
 
 ---
+## Seguridad de la cadena de suministro de software
+
+Como control complementario de seguridad, se ejecutó una auditoría de las dependencias del proyecto mediante el comando `npm audit`, identificando nueve vulnerabilidades: una de severidad baja, una moderada y siete altas.
+
+Entre las dependencias afectadas se identificó el paquete `zod`, relacionado con `@nomicfoundation/hardhat-zod-utils`. La herramienta propone una actualización forzada a Hardhat 3.25.0, versión que se encuentra fuera del rango establecido en las dependencias del proyecto.
+
+| Control aplicado | Justificación |
+|---|---|
+| Instalación mediante `npm ci --ignore-scripts` | Mantiene las versiones fijadas y evita la ejecución automática de scripts de instalación de terceros. |
+| Conservación de `package-lock.json` | Facilita la reproducibilidad y el control de las versiones de las dependencias directas y transitivas. |
+| Ejecución de `npm audit` | Permite identificar vulnerabilidades conocidas sin aplicar correcciones automáticas. |
+| Control de actualizaciones | Evita introducir versiones no evaluadas que puedan afectar la compilación, ejecución o compatibilidad del laboratorio. |
+| Pruebas de regresión | Permiten verificar que las reglas de seguridad implementadas continúan funcionando después de cualquier actualización autorizada. |
+
+**Decisión técnica:** conservar las versiones establecidas para el laboratorio académico y no ejecutar `npm audit fix --force`, debido al riesgo de introducir incompatibilidades. Esta decisión mantiene la reproducibilidad del ejercicio, pero no elimina las vulnerabilidades identificadas.
+
+Las 40/40 comprobaciones del caso y las 48/48 pruebas automáticas satisfactorias demuestran el cumplimiento de los escenarios evaluados; sin embargo, no garantizan la ausencia de vulnerabilidades en la cadena de suministro de software.
+
+Para una eventual implementación empresarial, se recomienda identificar las vulnerabilidades y sus rutas de dependencia, evaluar su aplicabilidad al entorno, establecer responsables y plazos de remediación, probar las actualizaciones en un ambiente aislado y aprobar su incorporación únicamente después de superar las pruebas de regresión correspondientes.
+
+Las vulnerabilidades de severidad alta deberán ser evaluadas y tratadas antes de autorizar un despliegue productivo.
+
+---
+
 
 ## Recomendación y mejoras
 
