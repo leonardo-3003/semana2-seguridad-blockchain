@@ -49,13 +49,15 @@ La instalación requiere Internet una vez para obtener las versiones fijadas en 
 
 El diagnóstico debe compilar los contratos e indicar compatibilidad del prefijo del almacenamiento. Las ocho pruebas base deben aprobarse desde el inicio. Los archivos iniciales compilan porque las tareas pendientes están señaladas mediante excepciones JavaScript o errores Solidity explícitos.
 
-## Estado inicial
+## Estado inicial del repositorio original del docente
 
 ```sh
 node scripts/ejecutar.mjs
 ```
 
-En el estado entregado se esperan **6 comprobaciones correctas, 34 pendientes y 0 errores**, con código de salida 1. Las comprobaciones correctas corresponden a controles y estructura ya preparados. Las restantes requieren completar siete tareas. El resultado no indica un problema de instalación.
+En el repositorio original proporcionado por el docente, antes de implementar las siete tareas, se esperan **6 comprobaciones correctas, 34 pendientes y 0 errores**, con código de salida 1. Las comprobaciones correctas corresponden a controles y estructura ya preparados. Este resultado inicial no indica un problema de instalación.
+
+En la versión desarrollada por el equipo, las siete tareas están completadas y se han verificado satisfactoriamente **40/40 comprobaciones del caso y 48/48 pruebas automáticas**.
 
 ## Tareas
 
@@ -143,14 +145,14 @@ Ejecuta el siguiente comando:
 git clone https://github.com/lobo087/semana2-seguridad-blockchain.git
 ```
 
-Esto descargará el repositorio y creará la carpeta `semana1-autonomo-cacaoandes`.
+Esto descargará el repositorio y creará la carpeta `semana2-seguridad-blockchain`.
 
 ### 4. Abrir el proyecto en VS Code
 
 Ingresa a la carpeta del proyecto:
 
 ```powershell
-cd s2-seguridad-blockchain
+cd semana2-seguridad-blockchain
 ```
 
 Abre el proyecto en Visual Studio Code:
