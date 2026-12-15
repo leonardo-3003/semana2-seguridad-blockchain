@@ -131,6 +131,13 @@ Todos los archivos de `evidencias/` provienen de la misma ejecución de `node sc
 
 6. **Qué conservar además de la dirección.** Conservar la dirección del proxy solo garantiza que los integradores sigan apuntando al mismo lugar. Hay que conservar también el *significado* de cada slot (prefijo 0–4 con mismo tipo y offset), los valores (1 300, 800, 1 400), los mapeos de días y referencias (`BASE-1` sigue en `true`), los roles (operador y actualizador siguen asignados), el estado de pausa y el bytecode del proxy (U03 compara `eth_getCode`). Lo que sí debe cambiar es el slot ERC‑1967 de implementación.
 
+   **Alcance de la verificación y controles complementarios.** La comprobación U03 verifica explícitamente la conservación de los roles de operador y actualizador, la referencia `BASE-1`, el acumulado diario, los límites operativos, la dirección y el bytecode del proxy. Sin embargo, esta comprobación no valida de manera exhaustiva todos los roles ni todas las referencias registradas.
+
+   Para una implementación empresarial, se recomienda complementar el procedimiento de actualización con una comparación del estado anterior y posterior que incluya los cuatro roles, las referencias de las operaciones registradas, los acumulados diarios y globales, y la configuración administrativa. Asimismo, se deberá verificar que no existan permisos adicionales no autorizados y que el contrato permanezca pausado hasta completar satisfactoriamente las verificaciones.
+
+   Cualquier inconsistencia deberá impedir la reanudación de las operaciones hasta que sea analizada y resuelta por los responsables del cambio.
+
+
 7. **Poder del administrador.** `DEFAULT_ADMIN_ROLE` puede conceder o revocar cualquier rol, incluido el suyo, y configurar V2. Una sola clave comprometida podría otorgarse ACTUALIZADOR, pedir la pausa a SEGURIDAD o retirarle el rol, y desplegar una implementación arbitraria. Una multifirma (por ejemplo, 3 de 4 organizaciones) convierte la decisión en plural; un timelock (por ejemplo, 48 h) hace visible el cambio programado y da tiempo a que seguridad pause o a que los participantes salgan. Cuatro cuentas de desarrollo en una misma máquina no equivalen a un gobierno institucional independiente.
 
 8. **48 pruebas no son una auditoría.** Las pruebas comprueban los casos previstos con datos preparados en una EVM de un solo proceso. No cubren análisis estático o fuzzing, invariantes bajo secuencias arbitrarias, el almacenamiento interno de OpenZeppelin, la infraestructura real (nodos, TLS, custodia de claves), los procesos de gobierno ni ataques económicos. Demuestran que las reglas implementadas funcionan, no que no falten reglas.
