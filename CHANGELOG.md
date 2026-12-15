@@ -24,3 +24,11 @@ No se modificaron firmas, variables, orden del almacenamiento, modificadores, he
 ### Resultado
 
 Diagnóstico correcto; grupos red 4/4, rpc 8/8, dependencias 6/6, contrato 13/13 y actualizacion 9/9; **40/40** comprobaciones del caso y **48/48** pruebas automáticas.
+
+## 2026-12-15: revisión final
+
+- `evidencias/*.log`: se añade al inicio la línea del comando ejecutado. Los resultados no cambian.
+- `evidencias/SHA256SUMS.txt`: hashes de las cuatro evidencias JSON, para verificar que no se modificaron.
+- `docs/INFORME.md`: identificador de entrega, terminología ("productor del bloque" en lugar de "minero") y nueva sección "Relación con el caso Nomad".
+- `README.md`: instrucciones para verificar la integridad de las evidencias.
+

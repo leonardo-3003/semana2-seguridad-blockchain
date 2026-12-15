@@ -29,6 +29,8 @@ node --test test/*.test.mjs        # 48 pruebas automáticas
 
 `salidas/` se regenera en cada ejecución y no se versiona; `evidencias/` conserva la copia entregada. Las direcciones y hashes cambian entre ejecuciones porque la cadena vive en memoria. Las evidencias no contienen claves privadas: las cuentas son temporales de la EVM local (chainId 31337).
 
+Para comprobar que las evidencias JSON no se modificaron después de la ejecución, dentro de `evidencias/` ejecute `sha256sum -c SHA256SUMS.txt` (Linux/macOS) o `Get-FileHash *.json` (PowerShell) y compare con `SHA256SUMS.txt`.
+
 ## Propósito
 
 CacaoAndes necesita proteger su interfaz de consulta y un registro de autorizaciones de despacho. Aplicará los mismos mecanismos trabajados en MediRuta: análisis de riesgos de red, autorización RPC, control de dependencias, ejecución EVM, roles, pausa, límites y actualización con conservación del estado. El enunciado completo se encuentra en su plataforma CANVAS.
