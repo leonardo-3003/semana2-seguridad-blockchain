@@ -1,0 +1,2 @@
+# Sin conversión de fin de línea: los hashes de SHA256SUMS.txt deben coincidir en Windows.
+evidencias/** -text

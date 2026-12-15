@@ -53,4 +53,5 @@ Diagnóstico correcto; grupos red 4/4, rpc 8/8, dependencias 6/6, contrato 13/13
 - `evidencias/SHA256SUMS.txt`: hashes de las cuatro evidencias JSON, para verificar que no se modificaron.
 - `docs/INFORME.md`: identificador de entrega, terminología ("productor del bloque" en lugar de "minero") y nueva sección "Relación con el caso Nomad".
 - `README.md`: instrucciones para verificar la integridad de las evidencias.
+- `.gitattributes`: evita la conversión de fin de línea en `evidencias/`, que hacía fallar la verificación de hashes en Windows.
 
